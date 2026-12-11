@@ -1,0 +1,17 @@
+# old Discord bot settings held a token: never commit
+.env
+
+# build output
+dist/
+build/
+*.spec
+__pycache__/
+
+# per-PC state and logs
+settings.json
+autoclick.json
+voice.json
+subscribers.json
+*.log
+*.log.*
+selftest.txt
