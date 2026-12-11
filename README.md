@@ -31,6 +31,23 @@ Right-click the icon for everything:
 
 Make sure Windows notifications are on for it: **Settings > System > Notifications**.
 
+## Why does Windows warn me?
+
+Windows SmartScreen shows **"Windows protected your PC"** for any program that isn't signed
+with a paid code-signing certificate and hasn't been downloaded by many people yet. It is not
+a virus detection. Microsoft Defender's scan finds nothing in HordeWatch.exe.
+
+To check it yourself:
+
+- **Compare the checksum.** In PowerShell, run `Get-FileHash .\HordeWatch.exe` and compare it
+  with the SHA-256 listed on the release page. If they match, the file is exactly what was published.
+- **Scan it.** Right-click the exe and choose **Scan with Microsoft Defender**, or upload it to
+  [VirusTotal](https://www.virustotal.com).
+- **Read the code.** Everything is in this repo. You can also build the exe yourself (see below).
+
+Some antivirus programs flag apps like this because of the auto-click feature, which moves the
+mouse and presses keys, and because of how PyInstaller packs Python apps into one exe.
+
 ## Auto-click setup
 
 Run WoW in **Windowed** or **Windowed (Fullscreen)** mode, go to the character creation
@@ -76,7 +93,7 @@ Needs Python 3.11+ on Windows.
 
 ```powershell
 python -m pip install -r requirements.txt pyinstaller
-python -m PyInstaller --onefile --noconsole --name HordeWatch --icon icon.ico --add-data "icon.png;." --add-data "alert.wav;." horde_watch.py
+python -m PyInstaller --onefile --noconsole --name HordeWatch --icon icon.ico --version-file version_info.txt --add-data "icon.png;." --add-data "alert.wav;." horde_watch.py
 ```
 
 The exe lands in `dist\`. `python test_watcher.py --live` checks the alert logic and prints the
